@@ -577,8 +577,15 @@
   });
 
   // Gallery
-  let galleryPhotos = JSON.parse(localStorage.getItem('iceware_gallery') || '[]');
-  renderGallery();
+  let galleryPhotos = [
+    "https://iili.io/CRK3HWQ.md.png",
+    "https://iili.io/CRFm5Eg.png",
+    "https://iili.io/CRKFfG2.md.png",
+    "https://iili.io/CRKFXGp.md.png"
+];
+
+renderGallery();
+  
 
   function renderGallery() {
     const grid = document.getElementById('galleryGrid');
@@ -618,30 +625,7 @@
     }
   }
 
-  function handleUpload(event) {
-    const files = Array.from(event.target.files);
-    if (!files.length) return;
-    let done = 0;
-    files.forEach(file => {
-      const reader = new FileReader();
-      reader.onload = e => {
-        galleryPhotos.push(e.target.result);
-        if (++done === files.length) {
-          localStorage.setItem('iceware_gallery', JSON.stringify(galleryPhotos));
-          renderGallery();
-          document.getElementById('uploadSuccess').style.display = 'block';
-          setTimeout(() => {
-            document.getElementById('uploadSuccess').style.display = 'none';
-            document.getElementById('loginForm').style.display = 'block';
-            document.getElementById('uploadForm').style.display = 'none';
-            closeAdmin();
-          }, 1800);
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
+  
   const dz = document.getElementById('dropZone');
   dz.addEventListener('dragover', e => { e.preventDefault(); dz.style.borderColor = '#a855f7'; });
   dz.addEventListener('dragleave', () => { dz.style.borderColor = 'rgba(168,85,247,0.4)'; });
